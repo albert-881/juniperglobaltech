@@ -1,0 +1,275 @@
+/* ==========================================================
+   Juniper Global Technologies — shared stylesheet
+   Every page links this file. Change a brand value here once
+   and it updates across the whole site.
+   ========================================================== */
+
+   @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Open+Sans:wght@400;600&display=swap');
+
+   :root {
+     /* Brand colors (taken from juniperglobaltech.com) */
+     --brand-primary: #046BD2;   /* buttons, links */
+     --brand-primary-dark: #0356A8; /* button hover */
+     --brand-accent:  #6EC1E4;   /* light blue: accents on dark backgrounds */
+     --brand-red:     #E31B23;   /* logo red: use sparingly */
+     --brand-dark:    #150E1F;   /* header, footer, dark sections */
+     --text-main:     #584D66;   /* body text on white */
+     --bg-light:      #F3F1F6;   /* soft section background */
+     --white:         #FFFFFF;
+   
+     /* Fonts */
+     --font-heading: 'Poppins', 'Segoe UI', Arial, sans-serif;
+     --font-body:    'Open Sans', 'Segoe UI', Arial, sans-serif;
+   
+     /* Layout */
+     --container: 1160px;
+     --gutter: clamp(1.25rem, 4vw, 2.5rem);
+     --section-space: clamp(4rem, 9vw, 7rem);
+     --radius: 6px;
+   }
+   
+   /* ---------- Base ---------- */
+   *, *::before, *::after { box-sizing: border-box; }
+   
+   html { scroll-behavior: smooth; }
+   
+   body {
+     margin: 0;
+     font-family: var(--font-body);
+     font-size: 1.0625rem;
+     line-height: 1.65;
+     color: var(--text-main);
+     background: var(--white);
+   }
+   
+   img { max-width: 100%; height: auto; display: block; }
+   
+   h1, h2, h3, h4 {
+     font-family: var(--font-heading);
+     font-weight: 700;
+     color: var(--brand-dark);
+     line-height: 1.2;
+     margin: 0 0 0.75rem;
+   }
+   
+   p { margin: 0 0 1rem; }
+   
+   a { color: var(--brand-primary); }
+   
+   :focus-visible {
+     outline: 3px solid var(--brand-accent);
+     outline-offset: 3px;
+   }
+   
+   .container {
+     width: 100%;
+     max-width: var(--container);
+     margin: 0 auto;
+     padding: 0 var(--gutter);
+   }
+   
+   .skip-link {
+     position: absolute;
+     left: -9999px;
+     top: 0;
+     background: var(--white);
+     padding: 0.75rem 1rem;
+     z-index: 100;
+   }
+   .skip-link:focus { left: 1rem; }
+   
+   /* ---------- Buttons ---------- */
+   .btn {
+     display: inline-block;
+     font-family: var(--font-heading);
+     font-weight: 600;
+     font-size: 1rem;
+     text-decoration: none;
+     padding: 0.85rem 1.6rem;
+     border-radius: var(--radius);
+     border: 2px solid transparent;
+     transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+   }
+   
+   .btn-primary { background: var(--brand-primary); color: var(--white); }
+   .btn-primary:hover { background: var(--brand-primary-dark); }
+   
+   .btn-outline-light { border-color: rgba(255, 255, 255, 0.45); color: var(--white); }
+   .btn-outline-light:hover { border-color: var(--white); }
+   
+   /* ---------- Header ---------- */
+   .site-header {
+     position: sticky;
+     top: 0;
+     z-index: 50;
+     background: var(--brand-dark);
+     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+   }
+   
+   .header-inner {
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     gap: 1.5rem;
+     min-height: 76px;
+   }
+   
+   /* Text logo. Swap for <img src="images/logo.png" alt="Juniper Global Technologies"> when you have the logo file. */
+   .logo {
+     text-decoration: none;
+     line-height: 1;
+   }
+   .logo-name {
+     display: block;
+     font-family: var(--font-heading);
+     font-weight: 700;
+     font-style: italic;
+     font-size: 1.6rem;
+     letter-spacing: 0.06em;
+     color: var(--brand-red);
+   }
+   .logo-sub {
+     display: block;
+     font-size: 0.7rem;
+     letter-spacing: 0.22em;
+     color: var(--brand-accent);
+     margin-top: 0.2rem;
+   }
+   
+   .main-nav ul {
+     display: flex;
+     align-items: center;
+     gap: 2rem;
+     list-style: none;
+     margin: 0;
+     padding: 0;
+   }
+   
+   .main-nav a {
+     color: var(--bg-light);
+     text-decoration: none;
+     font-weight: 600;
+     font-size: 0.95rem;
+   }
+   .main-nav a:hover,
+   .main-nav a[aria-current="page"] { color: var(--brand-accent); }
+   
+   .nav-toggle {
+     display: none;
+     background: none;
+     border: 1px solid rgba(255, 255, 255, 0.3);
+     color: var(--white);
+     border-radius: var(--radius);
+     padding: 0.5rem 0.8rem;
+     font: inherit;
+     cursor: pointer;
+   }
+   
+   @media (max-width: 860px) {
+     .nav-toggle { display: block; }
+     .header-cta { display: none; }
+   
+     .main-nav {
+       display: none;
+       position: absolute;
+       top: 100%;
+       left: 0;
+       right: 0;
+       background: var(--brand-dark);
+       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+     }
+     .main-nav.is-open { display: block; }
+     .main-nav ul {
+       flex-direction: column;
+       align-items: flex-start;
+       gap: 0;
+       padding: 0.5rem var(--gutter) 1.25rem;
+     }
+     .main-nav li { width: 100%; }
+     .main-nav a { display: block; padding: 0.75rem 0; }
+   }
+   
+   /* ---------- Sections ---------- */
+   .section { padding: var(--section-space) 0; }
+   .section-light { background: var(--bg-light); }
+   .section-dark { background: var(--brand-dark); color: rgba(255, 255, 255, 0.8); }
+   .section-dark h2,
+   .section-dark h3 { color: var(--white); }
+   
+   .section-intro { max-width: 640px; margin-bottom: 3rem; }
+   .section-intro h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); }
+   
+   /* Short blue bar above headings: carried over from the current site */
+   .accent-bar::before {
+     content: "";
+     display: block;
+     width: 48px;
+     height: 4px;
+     background: var(--brand-primary);
+     margin-bottom: 1.1rem;
+   }
+   .section-dark .accent-bar::before { background: var(--brand-accent); }
+   
+   /* ---------- Call-to-action band (reused on every page) ---------- */
+   .cta-band {
+     background: var(--brand-primary);
+     color: var(--white);
+     padding: clamp(3rem, 6vw, 4.5rem) 0;
+   }
+   .cta-inner {
+     display: flex;
+     flex-wrap: wrap;
+     align-items: center;
+     justify-content: space-between;
+     gap: 1.5rem 3rem;
+   }
+   .cta-band h2 { color: var(--white); font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 0.4rem; }
+   .cta-band p { margin: 0; max-width: 560px; color: rgba(255, 255, 255, 0.88); }
+   .cta-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+   .cta-band .btn-primary { background: var(--white); color: var(--brand-primary); }
+   .cta-band .btn-primary:hover { background: var(--bg-light); }
+   
+   /* ---------- Footer ---------- */
+   .site-footer {
+     background: var(--brand-dark);
+     color: rgba(255, 255, 255, 0.7);
+     padding: 4rem 0 2rem;
+     font-size: 0.95rem;
+   }
+   .footer-grid {
+     display: grid;
+     grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+     gap: 2.5rem;
+   }
+   .site-footer h3 {
+     color: var(--white);
+     font-size: 1rem;
+     margin-bottom: 1rem;
+   }
+   .site-footer ul { list-style: none; margin: 0; padding: 0; }
+   .site-footer li { margin-bottom: 0.55rem; }
+   .site-footer a { color: rgba(255, 255, 255, 0.7); text-decoration: none; }
+   .site-footer a:hover { color: var(--brand-accent); }
+   .footer-about { max-width: 300px; margin-top: 1rem; }
+   .footer-bottom {
+     border-top: 1px solid rgba(255, 255, 255, 0.1);
+     margin-top: 3rem;
+     padding-top: 1.5rem;
+     font-size: 0.85rem;
+   }
+   
+   @media (max-width: 860px) {
+     .footer-grid { grid-template-columns: 1fr 1fr; }
+   }
+   @media (max-width: 520px) {
+     .footer-grid { grid-template-columns: 1fr; }
+   }
+   
+   /* ---------- Reduced motion ---------- */
+   @media (prefers-reduced-motion: reduce) {
+     *, *::before, *::after {
+       animation: none !important;
+       transition: none !important;
+       scroll-behavior: auto !important;
+     }
+   }
