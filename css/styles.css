@@ -210,6 +210,78 @@
    }
    .section-dark .accent-bar::before { background: var(--brand-accent); }
    
+   /* ---------- Page hero (top banner on every page except Home) ---------- */
+   .page-hero {
+     background: var(--brand-dark);
+     color: rgba(255, 255, 255, 0.82);
+     padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+     border-bottom: 4px solid var(--brand-primary);
+   }
+   .page-hero h1 {
+     color: var(--white);
+     font-size: clamp(2.2rem, 4.5vw, 3.25rem);
+     margin-bottom: 1rem;
+   }
+   .page-hero p {
+     font-size: 1.15rem;
+     max-width: 38em;
+     margin: 0;
+   }
+   
+   /* ---------- Service page components (Networking, Computer Repair, Phone Systems) ---------- */
+   
+   /* Heading on the left, text on the right */
+   .split-intro {
+     display: grid;
+     grid-template-columns: 1fr 1.3fr;
+     gap: 4rem;
+     align-items: start;
+   }
+   .split-intro h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); }
+   .split-intro p { font-size: 1.1rem; }
+   
+   /* Small outlined labels, e.g. cable types or phone models */
+   .tag-list {
+     display: flex;
+     flex-wrap: wrap;
+     gap: 0.75rem;
+     list-style: none;
+     margin: 1.5rem 0 0;
+     padding: 0;
+   }
+   .tag-list li {
+     font-family: var(--font-heading);
+     font-weight: 600;
+     font-size: 0.95rem;
+     color: var(--brand-dark);
+     border: 2px solid var(--brand-primary);
+     border-radius: var(--radius);
+     padding: 0.4rem 0.9rem;
+   }
+   
+   /* One service per row: title on the left, details on the right */
+   .feature-rows {
+     list-style: none;
+     margin: 0;
+     padding: 0;
+   }
+   .feature-rows > li {
+     display: grid;
+     grid-template-columns: 1fr 2fr;
+     gap: 1rem 3rem;
+     padding: 2.25rem 0;
+     border-top: 1px solid rgba(21, 14, 31, 0.12);
+   }
+   .feature-rows > li:last-child { border-bottom: 1px solid rgba(21, 14, 31, 0.12); }
+   .feature-rows h3 { font-size: 1.3rem; margin: 0; }
+   .feature-rows p { margin: 0; }
+   .feature-rows p + p { margin-top: 0.75rem; }
+   
+   @media (max-width: 860px) {
+     .split-intro { grid-template-columns: 1fr; gap: 1.5rem; }
+     .feature-rows > li { grid-template-columns: 1fr; }
+   }
+   
    /* ---------- Call-to-action band (reused on every page) ---------- */
    .cta-band {
      background: var(--brand-primary);

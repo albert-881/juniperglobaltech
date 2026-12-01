@@ -1,0 +1,76 @@
+/* ==========================================================
+   About page only. Shared styles live in styles.css.
+   ========================================================== */
+
+/* ---------- Who we are / mission ---------- */
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .intro-grid h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); }
+  
+  .mission-quote {
+    margin: 0;
+    padding: 2rem 2.25rem;
+    background: var(--bg-light);
+    border-left: 4px solid var(--brand-primary);
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .mission-quote p {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: var(--brand-dark);
+  }
+  .mission-quote footer {
+    font-size: 0.95rem;
+    color: var(--text-main);
+  }
+  
+  /* ---------- How we can help ---------- */
+  .help-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+  }
+  .help-item {
+    border-top: 2px solid rgba(255, 255, 255, 0.12);
+    padding-top: 1.5rem;
+  }
+  .help-item h3 { font-size: 1.2rem; }
+  .help-item p { margin: 0; }
+  
+  /* ---------- Why choose us ---------- */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .why-grid h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); }
+  .why-lead { font-size: 1.1rem; }
+  
+  .why-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .why-list li {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--bg-light);
+  }
+  .why-list li:first-child { padding-top: 0; }
+  .why-list h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+  .why-list p { margin: 0; }
+  
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px) {
+    .intro-grid, .why-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .help-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .help-grid { grid-template-columns: 1fr; }
+  }
